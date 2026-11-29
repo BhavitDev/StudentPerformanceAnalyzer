@@ -17,15 +17,15 @@ def calculate_grade(average):
 def add_student():
     name = input("Enter student name: ")
 
-    maths = float(input("Enter Maths marks: "))
-    physics = float(input("Enter Physics marks: "))
-    python = float(input("Enter Python marks: "))
+    Calculus = float(input("Enter Calculus marks: "))
+    Electrical = float(input("Enter Electrical marks: "))
+    Digital_Desgin = float(input("Enter Digital_Desgin marks: "))
 
-    total = maths + physics + python
+    total = Calculus + Electrical + Digital_Desgin
     average = total / 3
     grade = calculate_grade(average)
 
-    student = [name, maths, physics, python, total, average, grade]
+    student = [name, Calculus, Electrical, Digital_Desgin, total, average, grade]
     students.append(student)
 
     print("Student added successfully!")
@@ -37,9 +37,9 @@ def show_students():
     else:
         for student in students:
             print("\nName:", student[0])
-            print("Maths:", student[1])
-            print("Physics:", student[2])
-            print("Python:", student[3])
+            print("Calculus:", student[1])
+            print("Electrical:", student[2])
+            print("Digital_Desgin:", student[3])
             print("Total:", student[4])
             print("Average:", student[5])
             print("Grade:", student[6])
