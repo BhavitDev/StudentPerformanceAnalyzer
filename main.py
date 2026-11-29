@@ -1,3 +1,4 @@
+
 students = []
 
 
@@ -14,18 +15,42 @@ def calculate_grade(average):
         return "F"
 
 
+def get_name():
+    while True:
+        name = input("Enter student name: ").strip()
+
+        if name == "":
+            print("Name cannot be empty. Please try again.")
+        else:
+            return name
+
+
+def get_marks(subject):
+    while True:
+        try:
+            marks = float(input(f"Enter {subject} marks: "))
+
+            if 0 <= marks <= 100:
+                return marks
+            else:
+                print("Marks must be between 0 and 100.")
+
+        except ValueError:
+            print("Invalid input! Please enter numbers only.")
+
+
 def add_student():
-    name = input("Enter student name: ")
+    name = get_name()
 
-    Calculus = float(input("Enter Calculus marks: "))
-    Electrical = float(input("Enter Electrical marks: "))
-    Digital_Desgin = float(input("Enter Digital_Desgin marks: "))
+    maths = get_marks("Maths")
+    physics = get_marks("Physics")
+    python = get_marks("Python")
 
-    total = Calculus + Electrical + Digital_Desgin
+    total = maths + physics + python
     average = total / 3
     grade = calculate_grade(average)
 
-    student = [name, Calculus, Electrical, Digital_Desgin, total, average, grade]
+    student = [name, maths, physics, python, total, average, grade]
     students.append(student)
 
     print("Student added successfully!")
@@ -37,11 +62,11 @@ def show_students():
     else:
         for student in students:
             print("\nName:", student[0])
-            print("Calculus:", student[1])
-            print("Electrical:", student[2])
-            print("Digital_Desgin:", student[3])
+            print("Maths:", student[1])
+            print("Physics:", student[2])
+            print("Python:", student[3])
             print("Total:", student[4])
-            print("Average:", student[5])
+            print("Average:", round(student[5], 2))
             print("Grade:", student[6])
 
 
@@ -57,7 +82,7 @@ def show_topper():
             topper = student
 
     print("\nTop Performer:", topper[0])
-    print("Average:", topper[5])
+    print("Average:", round(topper[5], 2))
     print("Grade:", topper[6])
 
 
